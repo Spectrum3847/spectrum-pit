@@ -26,8 +26,8 @@ jobs:
       - name: Check what changed
         id: scope
         run: |
-          if git diff --quiet HEAD^1 HEAD -- . ':!.github/workflows'; then
-            echo "Only workflows changed; skipping the Flutter checks."
+          if git diff --quiet HEAD^1 HEAD -- . ':!.github'; then
+            echo "Only .github changed; skipping the Flutter checks."
             echo "source=false" >> "$GITHUB_OUTPUT"
           else
             echo "source=true" >> "$GITHUB_OUTPUT"
