@@ -1,0 +1,22 @@
+name: Review request
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  request:
+    if: >-
+      github.event.pull_request.user.type == 'User' &&
+      !contains(fromJSON('["Project516", "SpectrumFRC3847"]'), github.event.pull_request.user.login)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Request the maintainer's review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/requested_reviewers" -f 'reviewers[]=Project516'
